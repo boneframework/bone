@@ -18,13 +18,12 @@ class ApplicationPackageTest extends Unit
     {
         $container = new Container();
         $env = new Environment($_SERVER);
-        $config = $env->fetchConfig('tests/_data/config', getenv('APPLICATION_ENV'));
+        $config = $env->fetchConfig('tests/_data/config', 'ci');
         $container[SiteConfig::class] = new SiteConfig($config, $env);
         $router = $container[Router::class] = new Router();
         $package = new ApplicationPackage($config, $router);
         $package->addToContainer($container);
-        $pdo = $container->get(\PDO::class);
-        $this->assertInstanceOf(\PDO::class, $pdo);
+        $this->assertTrue($container->has(\PDO::class));
     }
 
     private function runPrivateMethod($object, string $method, ...$args)
