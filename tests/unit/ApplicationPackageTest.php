@@ -18,7 +18,7 @@ class ApplicationPackageTest extends Unit
     {
         $container = new Container();
         $env = new Environment($_SERVER);
-        $config = $env->fetchConfig('tests/_data/config', 'ci');
+        $config = $env->fetchConfig('tests/_data/config', getenv('APPLICATION_ENV'));
         $container[SiteConfig::class] = new SiteConfig($config, $env);
         $router = $container[Router::class] = new Router();
         $package = new ApplicationPackage($config, $router);
